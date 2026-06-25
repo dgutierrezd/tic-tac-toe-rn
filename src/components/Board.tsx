@@ -5,7 +5,12 @@ import Animated, {
   useSharedValue,
   withSpring,
 } from 'react-native-reanimated';
-import { BOARD_PADDING, CELL_GAP } from '../constants/theme';
+import {
+  BOARD_BORDER_RADIUS,
+  BOARD_PADDING,
+  CELL_GAP,
+  COLORS,
+} from '../constants/theme';
 import { Board as BoardType, WinResult } from '../types';
 import Cell from './Cell';
 import WinLine from './WinLine';
@@ -27,11 +32,11 @@ export default function Board({
   onCellPress,
   isDisabled,
 }: BoardProps) {
-  const mountScale = useSharedValue(0.88);
+  const mountScale = useSharedValue(0.9);
   const mountOpacity = useSharedValue(0);
 
   React.useEffect(() => {
-    mountScale.value = withSpring(1, { damping: 14, stiffness: 160, mass: 1 });
+    mountScale.value = withSpring(1, { damping: 16, stiffness: 180, mass: 0.9 });
     mountOpacity.value = withSpring(1, { damping: 20, stiffness: 200 });
   }, []);
 
@@ -87,12 +92,14 @@ export default function Board({
 
 const styles = StyleSheet.create({
   board: {
-    borderRadius: 28,
-    backgroundColor: 'rgba(255, 255, 255, 0.07)',
-    borderWidth: 1.5,
-    borderColor: 'rgba(255, 255, 255, 0.16)',
+    borderRadius: BOARD_BORDER_RADIUS,
+    // The brown background shows through the gaps between cells = grid lines
+    backgroundColor: COLORS.board.gridColor,
     padding: BOARD_PADDING,
     gap: CELL_GAP,
+    // Thin outer border to frame the board
+    borderWidth: 3,
+    borderColor: COLORS.board.border,
     overflow: 'hidden',
   },
   row: {

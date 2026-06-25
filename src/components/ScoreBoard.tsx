@@ -28,14 +28,13 @@ function ScoreCard({
 }) {
   const prevScore = useRef(score);
   const scaleAnim = useRef(new Animated.Value(1)).current;
-  const activePulse = useRef(new Animated.Value(isActive ? 1 : 0)).current;
 
   useEffect(() => {
     if (score !== prevScore.current) {
       prevScore.current = score;
       Animated.sequence([
         Animated.timing(scaleAnim, {
-          toValue: 1.35,
+          toValue: 1.4,
           duration: ANIMATION.scoreFlip,
           useNativeDriver: true,
         }),
@@ -49,29 +48,11 @@ function ScoreCard({
     }
   }, [score]);
 
-  useEffect(() => {
-    Animated.timing(activePulse, {
-      toValue: isActive ? 1 : 0,
-      duration: 250,
-      useNativeDriver: false,
-    }).start();
-  }, [isActive]);
-
-  const borderColor = activePulse.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['rgba(255,255,255,0.08)', color + '55'],
-  });
-
-  const bgColor = activePulse.interpolate({
-    inputRange: [0, 1],
-    outputRange: ['rgba(255,255,255,0.04)', color + '18'],
-  });
-
   return (
-    <Animated.View
+    <View
       style={[
         styles.scoreCard,
-        { borderColor, backgroundColor: bgColor },
+        isActive && { borderColor: color, borderWidth: 2 },
       ]}
     >
       <Text style={[styles.scoreLabel, { color }]}>{label}</Text>
@@ -83,7 +64,7 @@ function ScoreCard({
       >
         {score}
       </Animated.Text>
-    </Animated.View>
+    </View>
   );
 }
 
@@ -96,12 +77,10 @@ export default function ScoreBoard({ scores, isHumanTurn }: ScoreBoardProps) {
         color={COLORS.player.X}
         isActive={isHumanTurn}
       />
-
       <View style={styles.drawContainer}>
         <Text style={styles.drawLabel}>DRAWS</Text>
         <Text style={styles.drawValue}>{scores.draws}</Text>
       </View>
-
       <ScoreCard
         label="CPU"
         score={scores.ai}
@@ -124,9 +103,11 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: SPACING.xl,
     paddingVertical: SPACING.md,
-    borderRadius: BORDER_RADIUS.xl,
-    borderWidth: 2,
-    minWidth: 100,
+    borderRadius: BORDER_RADIUS.md,
+    borderWidth: 1.5,
+    borderColor: COLORS.background.cardBorder,
+    backgroundColor: COLORS.background.card,
+    minWidth: 96,
   },
   scoreLabel: {
     fontSize: FONT_SIZES.xs,
@@ -141,7 +122,6 @@ const styles = StyleSheet.create({
   },
   drawContainer: {
     alignItems: 'center',
-    paddingHorizontal: SPACING.sm,
   },
   drawLabel: {
     fontSize: FONT_SIZES.xs,

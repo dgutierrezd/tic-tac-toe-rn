@@ -41,7 +41,7 @@ export default function WinLine({
   const opacity = useSharedValue(0);
 
   useEffect(() => {
-    opacity.value = withTiming(1, { duration: 80 });
+    opacity.value = withDelay(ANIMATION.celebrationDelay, withTiming(1, { duration: 60 }));
     progress.value = withDelay(
       ANIMATION.celebrationDelay,
       withTiming(1, { duration: ANIMATION.winLine }),
@@ -51,39 +51,26 @@ export default function WinLine({
   const firstCell = winResult.cells[0];
   const lastCell = winResult.cells[winResult.cells.length - 1];
 
-  const start = getCellCenter(
-    firstCell[0],
-    firstCell[1],
-    cellSize,
-    cellGap,
-    boardPadding,
-  );
-  const end = getCellCenter(
-    lastCell[0],
-    lastCell[1],
-    cellSize,
-    cellGap,
-    boardPadding,
-  );
+  const start = getCellCenter(firstCell[0], firstCell[1], cellSize, cellGap, boardPadding);
+  const end = getCellCenter(lastCell[0], lastCell[1], cellSize, cellGap, boardPadding);
 
   const dx = end.x - start.x;
   const dy = end.y - start.y;
   const length = Math.sqrt(dx * dx + dy * dy);
   const angle = Math.atan2(dy, dx) * (180 / Math.PI);
 
-  // Center of the line
   const centerX = (start.x + end.x) / 2;
   const centerY = (start.y + end.y) / 2;
 
-  const lineThickness = Math.max(4, Math.round(cellSize * 0.07));
-  const lineOverhang = Math.round(cellSize * 0.3);
+  const lineThickness = Math.max(5, Math.round(cellSize * 0.08));
+  const lineOverhang = Math.round(cellSize * 0.25);
+  const totalLength = length + lineOverhang * 2;
 
   const lineStyle = useAnimatedStyle(() => ({
     transform: [
-      { translateX: centerX - (length + lineOverhang * 2) / 2 },
+      { translateX: centerX - totalLength / 2 },
       { translateY: centerY - lineThickness / 2 },
       { rotate: `${angle}deg` },
-      // Grow from center using scaleX
       { scaleX: progress.value },
     ],
     opacity: opacity.value,
@@ -91,25 +78,11 @@ export default function WinLine({
 
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="none">
-      {/* Shadow / glow layer */}
-      <Animated.View
-        style={[
-          styles.lineGlow,
-          {
-            width: length + lineOverhang * 2,
-            height: lineThickness + 12,
-            borderRadius: (lineThickness + 12) / 2,
-            backgroundColor: COLORS.win.lineGlow,
-          },
-          lineStyle,
-        ]}
-      />
-      {/* Main line */}
       <Animated.View
         style={[
           styles.line,
           {
-            width: length + lineOverhang * 2,
+            width: totalLength,
             height: lineThickness,
             borderRadius: lineThickness / 2,
             backgroundColor: COLORS.win.line,
@@ -126,11 +99,5 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: 0,
     left: 0,
-  },
-  lineGlow: {
-    position: 'absolute',
-    top: 0,
-    left: 0,
-    marginTop: -6,
   },
 });

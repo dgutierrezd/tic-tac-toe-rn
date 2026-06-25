@@ -1,46 +1,49 @@
 export const COLORS = {
   background: {
-    primary: '#1C0F2E',
-    secondary: '#2A1640',
-    card: 'rgba(255, 255, 255, 0.08)',
-    cardBorder: 'rgba(255, 255, 255, 0.14)',
+    primary: '#FFF8EE',
+    secondary: '#FFEFD5',
+    card: '#FFFFFF',
+    cardBorder: '#E2D5C0',
   },
   player: {
-    X: '#FB923C',
-    O: '#A78BFA',
-    XGlow: 'rgba(251, 146, 60, 0.32)',
-    OGlow: 'rgba(167, 139, 250, 0.32)',
+    X: '#CC2200',
+    O: '#1446A0',
+    XGlow: 'rgba(204, 34, 0, 0.13)',
+    OGlow: 'rgba(20, 70, 160, 0.13)',
   },
+  // Board background acts as the grid lines (shows through cell gaps)
   board: {
-    cell: 'rgba(255, 255, 255, 0.07)',
-    cellHover: 'rgba(255, 255, 255, 0.13)',
-    border: 'rgba(255, 255, 255, 0.16)',
+    gridColor: '#7A5C3A',
+    cell: '#FFF8EE',
+    cellActive: '#FFF3E0',
+    border: '#5C3D1E',
   },
   win: {
-    line: '#FBBF24',
-    lineGlow: 'rgba(251, 191, 36, 0.40)',
+    line: '#1A7A3C',
+    lineGlow: 'rgba(26, 122, 60, 0.22)',
+    cellTint: 'rgba(26, 122, 60, 0.10)',
   },
   status: {
-    win: '#4ADE80',
-    lose: '#FB7185',
-    draw: '#C4B5FD',
+    win: '#1A7A3C',
+    lose: '#CC2200',
+    draw: '#7A5C3A',
   },
   text: {
-    primary: '#FFF8F0',
-    secondary: 'rgba(255, 248, 240, 0.68)',
-    muted: 'rgba(255, 248, 240, 0.42)',
+    primary: '#1A100A',
+    secondary: '#5C4030',
+    muted: '#9C7A60',
   },
   button: {
-    primary: '#FB923C',
-    primaryText: '#1C0F2E',
-    ghost: 'rgba(255, 255, 255, 0.10)',
-    ghostBorder: 'rgba(255, 255, 255, 0.18)',
+    primary: '#1A100A',
+    primaryText: '#FFF8EE',
+    ghost: 'transparent',
+    ghostBorder: '#C8B49A',
   },
-  gradient: ['#1C0F2E', '#2D1B45'] as const,
+  gradient: ['#FFF8EE', '#FFF0D5'] as const,
   tab: {
-    active: '#FB923C',
-    inactive: 'rgba(255, 255, 255, 0.38)',
-    activeBackground: 'rgba(251, 146, 60, 0.18)',
+    active: '#CC2200',
+    inactive: '#9C7A60',
+    activeBackground: 'rgba(204, 34, 0, 0.10)',
   },
 } as const;
 
@@ -63,7 +66,7 @@ export const FONT_SIZES = {
   xl: 22,
   xxl: 28,
   xxxl: 40,
-  display: 56,
+  display: 52,
 } as const;
 
 export const FONT_WEIGHT = {
@@ -75,14 +78,16 @@ export const FONT_WEIGHT = {
 };
 
 export const BORDER_RADIUS = {
-  xs: 6,
-  sm: 10,
-  md: 14,
-  lg: 20,
-  xl: 28,
+  xs: 4,
+  sm: 8,
+  md: 12,
+  lg: 16,
+  xl: 22,
   full: 9999,
 } as const;
 
-export const CELL_GAP = 8;
-export const BOARD_PADDING = 14;
-export const BOARD_BORDER_RADIUS = 24;
+// Board grid: the board container background is the "grid line" color,
+// cell gap creates visible grid lines between cream-colored cells.
+export const CELL_GAP = 6;
+export const BOARD_PADDING = 6;
+export const BOARD_BORDER_RADIUS = 10;

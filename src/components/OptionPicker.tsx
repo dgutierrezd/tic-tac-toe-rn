@@ -1,10 +1,5 @@
 import React from 'react';
-import {
-  Pressable,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -42,39 +37,28 @@ function OptionTab<T extends string | number>({
   const bgOpacity = useSharedValue(isSelected ? 1 : 0);
 
   React.useEffect(() => {
-    bgOpacity.value = withTiming(isSelected ? 1 : 0, { duration: 200 });
+    bgOpacity.value = withTiming(isSelected ? 1 : 0, { duration: 180 });
   }, [isSelected]);
 
-  const bgStyle = useAnimatedStyle(() => ({
-    opacity: bgOpacity.value,
-  }));
+  const bgStyle = useAnimatedStyle(() => ({ opacity: bgOpacity.value }));
 
   const label = renderLabel ? renderLabel(option) : String(option);
 
   return (
     <Pressable
       onPress={() => onSelect(option)}
-      onPressIn={() => {
-        scale.value = withTiming(0.93, { duration: 80 });
-      }}
-      onPressOut={() => {
-        scale.value = withSpring(1, { damping: 15, stiffness: 300 });
-      }}
+      onPressIn={() => { scale.value = withTiming(0.92, { duration: 80 }); }}
+      onPressOut={() => { scale.value = withSpring(1, { damping: 15, stiffness: 300 }); }}
       accessibilityRole="radio"
       accessibilityState={{ selected: isSelected }}
       accessibilityLabel={label}
     >
-      <Animated.View
-        style={[
-          styles.tab,
-          { transform: [{ scale }] },
-        ]}
-      >
+      <Animated.View style={[styles.tab, { transform: [{ scale }] }]}>
         <Animated.View style={[styles.tabBg, bgStyle]} />
         <Text
           style={[
             styles.tabText,
-            isSelected ? styles.tabTextSelected : styles.tabTextIdle,
+            isSelected ? styles.tabTextActive : styles.tabTextIdle,
           ]}
         >
           {label}
@@ -110,9 +94,7 @@ export default function OptionPicker<T extends string | number>({
 }
 
 const styles = StyleSheet.create({
-  container: {
-    gap: SPACING.sm,
-  },
+  container: { gap: SPACING.sm },
   label: {
     fontSize: FONT_SIZES.xs,
     fontWeight: FONT_WEIGHT.bold,
@@ -120,17 +102,15 @@ const styles = StyleSheet.create({
     letterSpacing: 1.8,
     textTransform: 'uppercase',
   },
-  row: {
-    flexDirection: 'row',
-    gap: SPACING.xs,
-  },
+  row: { flexDirection: 'row', gap: SPACING.xs },
   tab: {
     position: 'relative',
     paddingHorizontal: SPACING.lg,
-    paddingVertical: SPACING.sm + 2,
+    paddingVertical: SPACING.sm,
     borderRadius: BORDER_RADIUS.sm,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: COLORS.background.cardBorder,
+    backgroundColor: COLORS.background.card,
     overflow: 'hidden',
   },
   tabBg: {
@@ -141,10 +121,6 @@ const styles = StyleSheet.create({
     fontSize: FONT_SIZES.md,
     fontWeight: FONT_WEIGHT.semibold,
   },
-  tabTextSelected: {
-    color: COLORS.tab.active,
-  },
-  tabTextIdle: {
-    color: COLORS.tab.inactive,
-  },
+  tabTextActive: { color: COLORS.tab.active },
+  tabTextIdle: { color: COLORS.tab.inactive },
 });

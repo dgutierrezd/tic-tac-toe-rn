@@ -15,60 +15,30 @@ interface GameStatusProps {
   isAIThinking: boolean;
 }
 
-function getStatusContent(phase: GamePhase, isAIThinking: boolean): {
-  emoji: string;
-  title: string;
-  subtitle: string;
-  color: string;
-} {
+function getStatusContent(phase: GamePhase, isAIThinking: boolean) {
   if (isAIThinking) {
-    return {
-      emoji: '🤔',
-      title: 'Hmm, let me think…',
-      subtitle: 'The Computer is cooking',
-      color: COLORS.text.secondary,
-    };
+    return { emoji: '💭', title: 'Computer is thinking…', color: COLORS.text.muted };
   }
   switch (phase) {
     case 'human_won':
-      return {
-        emoji: '🎉',
-        title: 'Nailed it!',
-        subtitle: 'You crushed the Computer',
-        color: COLORS.status.win,
-      };
+      return { emoji: '🏆', title: 'You win!', color: COLORS.status.win };
     case 'ai_won':
-      return {
-        emoji: '😬',
-        title: 'Computer wins this one',
-        subtitle: "You'll get it next time!",
-        color: COLORS.status.lose,
-      };
+      return { emoji: '💻', title: 'Computer wins!', color: COLORS.status.lose };
     case 'draw':
-      return {
-        emoji: '🤝',
-        title: "It's a tie!",
-        subtitle: 'Neither of you blinked',
-        color: COLORS.status.draw,
-      };
+      return { emoji: '🤝', title: "It's a draw!", color: COLORS.status.draw };
     default:
-      return {
-        emoji: '👇',
-        title: 'Make your move!',
-        subtitle: 'Tap a cell to play',
-        color: COLORS.player.X,
-      };
+      return { emoji: '👆', title: 'Your turn', color: COLORS.player.X };
   }
 }
 
 export default function GameStatus({ phase, isAIThinking }: GameStatusProps) {
-  const translateY = useRef(new Animated.Value(6)).current;
+  const translateY = useRef(new Animated.Value(5)).current;
   const opacity = useRef(new Animated.Value(0)).current;
 
   const content = getStatusContent(phase, isAIThinking);
 
   useEffect(() => {
-    translateY.setValue(6);
+    translateY.setValue(5);
     opacity.setValue(0);
     Animated.parallel([
       Animated.timing(opacity, {
@@ -87,18 +57,10 @@ export default function GameStatus({ phase, isAIThinking }: GameStatusProps) {
 
   return (
     <Animated.View
-      style={[
-        styles.container,
-        { opacity, transform: [{ translateY }] },
-      ]}
+      style={[styles.container, { opacity, transform: [{ translateY }] }]}
     >
       <Text style={styles.emoji}>{content.emoji}</Text>
-      <View style={styles.textGroup}>
-        <Text style={[styles.title, { color: content.color }]}>
-          {content.title}
-        </Text>
-        <Text style={styles.subtitle}>{content.subtitle}</Text>
-      </View>
+      <Text style={[styles.title, { color: content.color }]}>{content.title}</Text>
     </Animated.View>
   );
 }
@@ -108,26 +70,18 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: SPACING.sm,
-    paddingHorizontal: SPACING.xl,
-    paddingVertical: SPACING.md,
+    paddingHorizontal: SPACING.lg,
+    paddingVertical: SPACING.sm + 2,
     borderRadius: BORDER_RADIUS.full,
     backgroundColor: COLORS.background.card,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: COLORS.background.cardBorder,
   },
   emoji: {
-    fontSize: FONT_SIZES.xl,
-  },
-  textGroup: {
-    gap: 2,
+    fontSize: FONT_SIZES.lg,
   },
   title: {
     fontSize: FONT_SIZES.lg,
     fontWeight: FONT_WEIGHT.bold,
-  },
-  subtitle: {
-    fontSize: FONT_SIZES.sm,
-    color: COLORS.text.muted,
-    fontWeight: FONT_WEIGHT.medium,
   },
 });

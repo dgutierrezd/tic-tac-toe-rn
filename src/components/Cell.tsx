@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useSharedValue,
@@ -7,7 +7,7 @@ import Animated, {
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
-import { ANIMATION, PLAYER_O, PLAYER_X } from '../constants/game';
+import { ANIMATION, PLAYER_X } from '../constants/game';
 import { BORDER_RADIUS, COLORS, FONT_SIZES, FONT_WEIGHT } from '../constants/theme';
 import { CellValue } from '../types';
 
@@ -27,33 +27,26 @@ export default function Cell({
   isDisabled,
 }: CellProps) {
   const scale = useSharedValue(0);
-  const glowOpacity = useSharedValue(0);
   const pressScale = useSharedValue(1);
   const winPulse = useSharedValue(1);
 
-  // Entrance animation when the cell gets a value
   useEffect(() => {
     if (value !== null) {
       scale.value = withSpring(1, {
-        damping: 12,
-        stiffness: 200,
-        mass: 0.8,
-      });
-      glowOpacity.value = withTiming(1, {
-        duration: ANIMATION.cellEntrance,
+        damping: 10,
+        stiffness: 240,
+        mass: 0.7,
       });
     } else {
       scale.value = 0;
-      glowOpacity.value = 0;
     }
   }, [value]);
 
-  // Pulse animation for winning cells
   useEffect(() => {
     if (isWinCell) {
       winPulse.value = withSequence(
-        withTiming(1.12, { duration: 200 }),
-        withSpring(1, { damping: 8, stiffness: 180 }),
+        withTiming(1.15, { duration: 180 }),
+        withSpring(1, { damping: 8, stiffness: 200 }),
       );
     }
   }, [isWinCell]);
@@ -62,74 +55,49 @@ export default function Cell({
     transform: [{ scale: scale.value * winPulse.value }],
   }));
 
-  const glowStyle = useAnimatedStyle(() => ({
-    opacity: glowOpacity.value * (isWinCell ? 1 : 0.6),
-  }));
-
   const containerStyle = useAnimatedStyle(() => ({
     transform: [{ scale: pressScale.value }],
   }));
 
-  const glowColor =
-    value === PLAYER_X ? COLORS.player.XGlow : COLORS.player.OGlow;
-  const textColor =
-    value === PLAYER_X ? COLORS.player.X : COLORS.player.O;
-
-  const symbolFontSize = Math.round(cellSize * 0.46);
+  const color = value === PLAYER_X ? COLORS.player.X : COLORS.player.O;
+  const symbolFontSize = Math.round(cellSize * 0.5);
 
   return (
-    <Animated.View style={[styles.wrapper, containerStyle]}>
+    <Animated.View style={containerStyle}>
       <Pressable
         onPress={onPress}
         disabled={isDisabled || value !== null}
         onPressIn={() => {
           if (!isDisabled && value === null) {
-            pressScale.value = withTiming(0.93, {
-              duration: ANIMATION.buttonPress,
-            });
+            pressScale.value = withTiming(0.9, { duration: ANIMATION.buttonPress });
           }
         }}
         onPressOut={() => {
-          pressScale.value = withSpring(1, { damping: 15, stiffness: 300 });
+          pressScale.value = withSpring(1, { damping: 14, stiffness: 300 });
         }}
         style={[
           styles.cell,
           {
             width: cellSize,
             height: cellSize,
-            borderRadius: BORDER_RADIUS.lg,
+            borderRadius: BORDER_RADIUS.xs,
           },
           isWinCell && styles.winCell,
         ]}
         accessibilityRole="button"
-        accessibilityLabel={
-          value
-            ? `Cell occupied by ${value}`
-            : 'Empty cell, tap to play'
-        }
+        accessibilityLabel={value ? `Cell ${value}` : 'Empty cell'}
         accessibilityState={{ disabled: isDisabled || value !== null }}
       >
         {value !== null && (
-          <>
-            {/* Glow backdrop */}
-            <Animated.View
-              style={[
-                styles.glow,
-                { backgroundColor: glowColor },
-                glowStyle,
-              ]}
-            />
-            {/* Symbol */}
-            <Animated.Text
-              style={[
-                styles.symbol,
-                { color: textColor, fontSize: symbolFontSize },
-                symbolStyle,
-              ]}
-            >
-              {value === PLAYER_X ? '✕' : '◯'}
-            </Animated.Text>
-          </>
+          <Animated.Text
+            style={[
+              styles.symbol,
+              { color, fontSize: symbolFontSize },
+              symbolStyle,
+            ]}
+          >
+            {value === PLAYER_X ? '✕' : '○'}
+          </Animated.Text>
         )}
       </Pressable>
     </Animated.View>
@@ -137,25 +105,15 @@ export default function Cell({
 }
 
 const styles = StyleSheet.create({
-  wrapper: {
-    // Allows press animation to overflow cleanly
-  },
   cell: {
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: COLORS.board.cell,
-    overflow: 'hidden',
   },
   winCell: {
-    backgroundColor: 'rgba(251, 191, 36, 0.12)',
-  },
-  glow: {
-    ...StyleSheet.absoluteFill,
-    borderRadius: BORDER_RADIUS.lg,
+    backgroundColor: COLORS.win.cellTint,
   },
   symbol: {
-    fontWeight: FONT_WEIGHT.bold,
-    letterSpacing: -1,
-    zIndex: 1,
+    fontWeight: FONT_WEIGHT.extrabold,
   },
 });
