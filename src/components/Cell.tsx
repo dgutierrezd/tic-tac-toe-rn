@@ -19,10 +19,6 @@ interface CellProps {
   isDisabled: boolean;
 }
 
-const AnimatedText = Animated.createAnimatedComponent(
-  require('react-native').Text,
-);
-
 export default function Cell({
   value,
   onPress,
