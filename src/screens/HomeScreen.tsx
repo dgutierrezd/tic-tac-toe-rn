@@ -87,10 +87,11 @@ export default function HomeScreen({ navigation }: Props) {
         <Animated.View style={[styles.header, titleStyle]}>
           <View style={styles.iconRow}>
             <Text style={[styles.playerIcon, { color: COLORS.player.X }]}>✕</Text>
+            <Text style={styles.vsText}>vs</Text>
             <Text style={[styles.playerIcon, { color: COLORS.player.O }]}>◯</Text>
           </View>
           <Text style={styles.title}>Tic Tac Toe</Text>
-          <Text style={styles.subtitle}>Single player vs AI</Text>
+          <Text style={styles.subtitle}>You vs. the machine 🎮</Text>
         </Animated.View>
 
         {/* Settings card */}
@@ -127,19 +128,20 @@ export default function HomeScreen({ navigation }: Props) {
             accessibilityRole="button"
             accessibilityLabel={`Play ${difficulty} mode on a ${boardSize}×${boardSize} board`}
           >
-            <Text style={styles.playButtonText}>Play Game</Text>
+            <Text style={styles.playButtonText}>Let's Play! 🚀</Text>
           </Pressable>
         </Animated.View>
 
         <Animated.Text style={[styles.hint, cardStyle]}>
-          You play as{' '}
+          You are{' '}
           <Text style={{ color: COLORS.player.X, fontWeight: FONT_WEIGHT.bold }}>
             ✕
           </Text>{' '}
-          · AI plays as{' '}
+          — the Computer is{' '}
           <Text style={{ color: COLORS.player.O, fontWeight: FONT_WEIGHT.bold }}>
             ◯
-          </Text>
+          </Text>{' '}
+          · good luck!
         </Animated.Text>
       </SafeAreaView>
     </LinearGradient>
@@ -163,12 +165,19 @@ const styles = StyleSheet.create({
   },
   iconRow: {
     flexDirection: 'row',
-    gap: SPACING.md,
+    gap: SPACING.sm,
     marginBottom: SPACING.sm,
+    alignItems: 'center',
   },
   playerIcon: {
     fontSize: FONT_SIZES.xxxl,
     fontWeight: FONT_WEIGHT.extrabold,
+  },
+  vsText: {
+    fontSize: FONT_SIZES.lg,
+    fontWeight: FONT_WEIGHT.bold,
+    color: COLORS.text.muted,
+    marginHorizontal: SPACING.xs,
   },
   title: {
     fontSize: FONT_SIZES.display,
@@ -179,16 +188,16 @@ const styles = StyleSheet.create({
   },
   subtitle: {
     fontSize: FONT_SIZES.md,
-    color: COLORS.text.muted,
+    color: COLORS.text.secondary,
     fontWeight: FONT_WEIGHT.medium,
-    letterSpacing: 0.3,
+    letterSpacing: 0.2,
   },
   card: {
     width: '100%',
     maxWidth: 380,
     backgroundColor: COLORS.background.card,
     borderRadius: BORDER_RADIUS.xl,
-    borderWidth: 1,
+    borderWidth: 1.5,
     borderColor: COLORS.background.cardBorder,
     padding: SPACING.xl,
     gap: SPACING.xl,

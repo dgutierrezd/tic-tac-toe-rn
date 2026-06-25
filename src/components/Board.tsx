@@ -87,10 +87,10 @@ export default function Board({
 
 const styles = StyleSheet.create({
   board: {
-    borderRadius: 20,
-    backgroundColor: 'rgba(255,255,255,0.04)',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.10)',
+    borderRadius: 28,
+    backgroundColor: 'rgba(255, 255, 255, 0.07)',
+    borderWidth: 1.5,
+    borderColor: 'rgba(255, 255, 255, 0.16)',
     padding: BOARD_PADDING,
     gap: CELL_GAP,
     overflow: 'hidden',

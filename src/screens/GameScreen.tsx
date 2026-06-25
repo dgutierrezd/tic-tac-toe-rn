@@ -186,7 +186,7 @@ export default function GameScreen({ navigation, route }: Props) {
               accessibilityRole="button"
               accessibilityLabel="Play again"
             >
-              <Text style={styles.playAgainText}>Play Again</Text>
+              <Text style={styles.playAgainText}>Go Again! 🔥</Text>
             </Pressable>
           </Animated.View>
 
@@ -206,7 +206,7 @@ export default function GameScreen({ navigation, route }: Props) {
         {/* Next-turn hint while game is live */}
         {!isGameOver && (
           <Text style={styles.turnHint}>
-            {isAIThinking ? '◯ AI is thinking…' : '✕ Your move'}
+            {isAIThinking ? '◯ AI is thinking...' : '✕ Your turn — go for it!'}
           </Text>
         )}
       </SafeAreaView>

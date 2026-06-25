@@ -103,7 +103,7 @@ export default function ScoreBoard({ scores, isHumanTurn }: ScoreBoardProps) {
       </View>
 
       <ScoreCard
-        label="AI"
+        label="CPU"
         score={scores.ai}
         color={COLORS.player.O}
         isActive={!isHumanTurn}
@@ -124,8 +124,8 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     paddingHorizontal: SPACING.xl,
     paddingVertical: SPACING.md,
-    borderRadius: BORDER_RADIUS.lg,
-    borderWidth: 1.5,
+    borderRadius: BORDER_RADIUS.xl,
+    borderWidth: 2,
     minWidth: 100,
   },
   scoreLabel: {

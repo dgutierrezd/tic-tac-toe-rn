@@ -24,38 +24,38 @@ function getStatusContent(phase: GamePhase, isAIThinking: boolean): {
   if (isAIThinking) {
     return {
       emoji: '🤔',
-      title: 'AI is thinking…',
-      subtitle: 'Hold tight',
-      color: COLORS.text.muted,
+      title: 'Hmm, let me think…',
+      subtitle: 'The Computer is cooking',
+      color: COLORS.text.secondary,
     };
   }
   switch (phase) {
     case 'human_won':
       return {
-        emoji: '🏆',
-        title: 'You win!',
-        subtitle: 'Well played',
+        emoji: '🎉',
+        title: 'Nailed it!',
+        subtitle: 'You crushed the Computer',
         color: COLORS.status.win,
       };
     case 'ai_won':
       return {
-        emoji: '🤖',
-        title: 'AI wins!',
-        subtitle: 'Better luck next time',
+        emoji: '😬',
+        title: 'Computer wins this one',
+        subtitle: "You'll get it next time!",
         color: COLORS.status.lose,
       };
     case 'draw':
       return {
         emoji: '🤝',
-        title: "It's a draw!",
-        subtitle: 'Great minds think alike',
+        title: "It's a tie!",
+        subtitle: 'Neither of you blinked',
         color: COLORS.status.draw,
       };
     default:
       return {
-        emoji: '✕',
-        title: 'Your turn',
-        subtitle: 'Tap any cell to play',
+        emoji: '👇',
+        title: 'Make your move!',
+        subtitle: 'Tap a cell to play',
         color: COLORS.player.X,
       };
   }

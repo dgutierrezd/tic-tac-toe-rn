@@ -97,7 +97,7 @@ export default function Cell({
           {
             width: cellSize,
             height: cellSize,
-            borderRadius: BORDER_RADIUS.md,
+            borderRadius: BORDER_RADIUS.lg,
           },
           isWinCell && styles.winCell,
         ]}
@@ -147,11 +147,11 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   winCell: {
-    backgroundColor: 'rgba(250, 204, 21, 0.08)',
+    backgroundColor: 'rgba(251, 191, 36, 0.12)',
   },
   glow: {
     ...StyleSheet.absoluteFill,
-    borderRadius: BORDER_RADIUS.md,
+    borderRadius: BORDER_RADIUS.lg,
   },
   symbol: {
     fontWeight: FONT_WEIGHT.bold,

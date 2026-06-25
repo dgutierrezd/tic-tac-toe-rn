@@ -15,10 +15,10 @@ interface GameState {
   winner: WinResult | null;
   currentPlayer: 'X' | 'O';
   scores: Scores;
-  isAIThinking: boolean;
 }
 
 interface UseGameStateReturn extends GameState {
+  isAIThinking: boolean;
   handleCellPress: (row: number, col: number) => void;
   resetGame: () => void;
   resetScores: () => void;
@@ -37,7 +37,6 @@ export function useGameState(
       winner: null,
       currentPlayer: PLAYER_X,
       scores: { human: 0, ai: 0, draws: 0 },
-      isAIThinking: false,
     }),
     [boardSize],
   );
@@ -55,12 +54,10 @@ export function useGameState(
   useEffect(() => {
     if (state.phase !== 'playing' || state.currentPlayer !== AI_PLAYER) return;
 
-    setState((prev) => ({ ...prev, isAIThinking: true }));
-
     aiTimerRef.current = setTimeout(() => {
       setState((prev) => {
         if (prev.phase !== 'playing' || prev.currentPlayer !== AI_PLAYER) {
-          return { ...prev, isAIThinking: false };
+          return prev;
         }
 
         const [r, c] = getAIMove(prev.board, boardSize, difficulty);
@@ -88,7 +85,6 @@ export function useGameState(
           winner: winResult,
           currentPlayer: HUMAN_PLAYER,
           scores: scoresDelta,
-          isAIThinking: false,
         };
       });
     }, AI_MOVE_DELAY_MS);
@@ -100,8 +96,7 @@ export function useGameState(
         if (
           prev.phase !== 'playing' ||
           prev.currentPlayer !== HUMAN_PLAYER ||
-          prev.board[row][col] !== null ||
-          prev.isAIThinking
+          prev.board[row][col] !== null
         ) {
           return prev;
         }
@@ -149,8 +144,12 @@ export function useGameState(
     setState(makeInitialState());
   }, [makeInitialState]);
 
+  // Derive isAIThinking from current state — no async setState race possible
+  const isAIThinking = state.phase === 'playing' && state.currentPlayer === AI_PLAYER;
+
   return {
     ...state,
+    isAIThinking,
     handleCellPress,
     resetGame,
     resetScores,

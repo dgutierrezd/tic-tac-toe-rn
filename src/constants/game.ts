@@ -10,8 +10,8 @@ export const DEFAULT_DIFFICULTY = 'Medium' as const;
 export const HUMAN_PLAYER = PLAYER_X;
 export const AI_PLAYER = PLAYER_O;
 
-// Delay in ms before the AI makes its move — feels more natural
-export const AI_MOVE_DELAY_MS = 550;
+// Delay in ms before the Computer makes its move — feels more natural
+export const AI_MOVE_DELAY_MS = 300;
 
 // Animation durations (ms)
 export const ANIMATION = {

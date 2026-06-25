@@ -1,46 +1,46 @@
 export const COLORS = {
   background: {
-    primary: '#070B14',
-    secondary: '#0F1624',
-    card: 'rgba(255, 255, 255, 0.06)',
-    cardBorder: 'rgba(255, 255, 255, 0.10)',
+    primary: '#1C0F2E',
+    secondary: '#2A1640',
+    card: 'rgba(255, 255, 255, 0.08)',
+    cardBorder: 'rgba(255, 255, 255, 0.14)',
   },
   player: {
-    X: '#38BDF8',
-    O: '#F87171',
-    XGlow: 'rgba(56, 189, 248, 0.30)',
-    OGlow: 'rgba(248, 113, 113, 0.30)',
+    X: '#FB923C',
+    O: '#A78BFA',
+    XGlow: 'rgba(251, 146, 60, 0.32)',
+    OGlow: 'rgba(167, 139, 250, 0.32)',
   },
   board: {
-    cell: 'rgba(255, 255, 255, 0.04)',
-    cellHover: 'rgba(255, 255, 255, 0.09)',
-    border: 'rgba(255, 255, 255, 0.12)',
+    cell: 'rgba(255, 255, 255, 0.07)',
+    cellHover: 'rgba(255, 255, 255, 0.13)',
+    border: 'rgba(255, 255, 255, 0.16)',
   },
   win: {
-    line: '#FACC15',
-    lineGlow: 'rgba(250, 204, 21, 0.35)',
+    line: '#FBBF24',
+    lineGlow: 'rgba(251, 191, 36, 0.40)',
   },
   status: {
     win: '#4ADE80',
-    lose: '#F87171',
-    draw: '#94A3B8',
+    lose: '#FB7185',
+    draw: '#C4B5FD',
   },
   text: {
-    primary: '#F1F5F9',
-    secondary: 'rgba(241, 245, 249, 0.65)',
-    muted: 'rgba(241, 245, 249, 0.38)',
+    primary: '#FFF8F0',
+    secondary: 'rgba(255, 248, 240, 0.68)',
+    muted: 'rgba(255, 248, 240, 0.42)',
   },
   button: {
-    primary: '#38BDF8',
-    primaryText: '#0A0E1A',
-    ghost: 'rgba(255, 255, 255, 0.08)',
-    ghostBorder: 'rgba(255, 255, 255, 0.15)',
+    primary: '#FB923C',
+    primaryText: '#1C0F2E',
+    ghost: 'rgba(255, 255, 255, 0.10)',
+    ghostBorder: 'rgba(255, 255, 255, 0.18)',
   },
-  gradient: ['#070B14', '#0D1B3E'] as const,
+  gradient: ['#1C0F2E', '#2D1B45'] as const,
   tab: {
-    active: '#38BDF8',
+    active: '#FB923C',
     inactive: 'rgba(255, 255, 255, 0.38)',
-    activeBackground: 'rgba(56, 189, 248, 0.15)',
+    activeBackground: 'rgba(251, 146, 60, 0.18)',
   },
 } as const;
 
@@ -83,6 +83,6 @@ export const BORDER_RADIUS = {
   full: 9999,
 } as const;
 
-export const CELL_GAP = 6;
-export const BOARD_PADDING = 12;
-export const BOARD_BORDER_RADIUS = 20;
+export const CELL_GAP = 8;
+export const BOARD_PADDING = 14;
+export const BOARD_BORDER_RADIUS = 24;
