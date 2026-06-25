@@ -16,7 +16,6 @@ import Animated, {
 } from 'react-native-reanimated';
 import OptionPicker from '../components/OptionPicker';
 import {
-  BOARD_SIZES,
   DEFAULT_BOARD_SIZE,
   DEFAULT_DIFFICULTY,
   DIFFICULTY_LEVELS,
@@ -28,13 +27,12 @@ import {
   FONT_WEIGHT,
   SPACING,
 } from '../constants/theme';
-import { BoardSize, Difficulty } from '../types';
+import { Difficulty } from '../types';
 import { RootStackParamList } from './types';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Home'>;
 
 export default function HomeScreen({ navigation }: Props) {
-  const [boardSize, setBoardSize] = useState<BoardSize>(DEFAULT_BOARD_SIZE);
   const [difficulty, setDifficulty] = useState<Difficulty>(DEFAULT_DIFFICULTY);
 
   const headerY = useSharedValue(24);
@@ -92,20 +90,12 @@ export default function HomeScreen({ navigation }: Props) {
           selected={difficulty}
           onSelect={setDifficulty}
         />
-        <View style={styles.divider} />
-        <OptionPicker
-          label="Board Size"
-          options={BOARD_SIZES}
-          selected={boardSize}
-          onSelect={setBoardSize}
-          renderLabel={(v) => `${v}×${v}`}
-        />
       </Animated.View>
 
       {/* Play button */}
       <Animated.View style={[btnStyle, pressStyle]}>
         <Pressable
-          onPress={() => navigation.navigate('Game', { boardSize, difficulty })}
+          onPress={() => navigation.navigate('Game', { boardSize: DEFAULT_BOARD_SIZE, difficulty })}
           onPressIn={() => {
             pressScale.value = withTiming(0.95, { duration: 80 });
           }}
@@ -114,7 +104,7 @@ export default function HomeScreen({ navigation }: Props) {
           }}
           style={styles.playButton}
           accessibilityRole="button"
-          accessibilityLabel={`Play ${difficulty} on ${boardSize}×${boardSize}`}
+          accessibilityLabel={`Play ${difficulty}`}
         >
           <Text style={styles.playButtonText}>Play</Text>
         </Pressable>

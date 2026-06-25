@@ -122,7 +122,6 @@ export default function GameScreen({ navigation, route }: Props) {
 
         <View style={styles.topMeta}>
           <Text style={styles.badge}>{difficulty}</Text>
-          <Text style={styles.badge}>{boardSize}×{boardSize}</Text>
         </View>
 
         <Pressable
